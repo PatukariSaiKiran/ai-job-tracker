@@ -1,0 +1,41 @@
+<section class="analyzer">
+  <h2>AI Job Description Analyzer</h2>
+  <p class="hint">Paste a job description below. The backend calls an LLM to extract required skills and compare them against your skill list.</p>
+
+  <label class="field-label">Your skills (comma-separated)</label>
+  <textarea class="skills-box" rows="2" [(ngModel)]="skillsText" (blur)="saveSkills()"></textarea>
+
+  <label class="field-label">Job description</label>
+  <textarea class="jd-box" rows="10" [(ngModel)]="jobDescription" placeholder="Paste the full job description here..."></textarea>
+
+  <button class="analyze-btn" (click)="analyze()" [disabled]="loading()">
+    {{ loading() ? 'Analyzing...' : 'Analyze Job Description' }}
+  </button>
+
+  <p class="error" *ngIf="error()">{{ error() }}</p>
+
+  <div class="result" *ngIf="result() as r">
+    <h3>Fit Summary</h3>
+    <p>{{ r.fitSummary }}</p>
+
+    <div class="skill-columns">
+      <div>
+        <h4>✅ Matched Skills</h4>
+        <ul>
+          <li *ngFor="let s of r.matchedSkills">{{ s }}</li>
+        </ul>
+      </div>
+      <div>
+        <h4>⚠️ Gaps</h4>
+        <ul>
+          <li *ngFor="let s of r.missingSkills">{{ s }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4>All Required Skills</h4>
+    <div class="tag-row">
+      <span class="tag" *ngFor="let s of r.requiredSkills">{{ s }}</span>
+    </div>
+  </div>
+</section>

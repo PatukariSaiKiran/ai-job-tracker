@@ -1,0 +1,11 @@
+<header class="topbar">
+  <div class="brand">🧭 {{ title() }}</div>
+  <nav>
+    <a routerLink="/tracker" routerLinkActive="active">Applications</a>
+    <a routerLink="/analyze" routerLinkActive="active">AI JD Analyzer</a>
+  </nav>
+</header>
+
+<main class="content">
+  <router-outlet></router-outlet>
+</main>
